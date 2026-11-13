@@ -264,6 +264,21 @@ export function GeoMetadataInjector() {
         title = `${article.title}｜台灣房貸指南與試算智庫`;
         description = article.excerpt;
 
+        const isPublicAreaParking = article.id === 'high-public-area-ratio-and-parking-space-mortgage-traps';
+        const isForeclosureAuction = article.id === 'foreclosure-auction-house-mortgage-and-eviction-risks-guide';
+        const isSeaSandLeakage = article.id === 'sea-sand-house-leakage-warranty-and-mortgage-rejection-guide';
+        const isIllegalConstruction = article.id === 'illegal-construction-rooftop-balcony-extension-mortgage-risks';
+        const isBuyVsRent = article.id === 'buy-vs-rent-house-30-year-asset-comparison-simulator';
+        const isPresaleEscrow = article.id === 'presale-escrow-trust-guarantee-unfinished-building-protection';
+        const isEarlyRepayment = article.id === 'mortgage-early-repayment-shorten-term-vs-lower-monthly-payment';
+        const isHauntedHouse = article.id === 'haunted-house-unnatural-death-legal-definition-and-mortgage-risks';
+        const isOldHouseRenovation = article.id === 'old-house-renovation-costs-per-ping-and-budget-traps-guide';
+        const isInspection = article.id === 'house-inspection-costs-checklist-and-defect-guide';
+        const isPresaleLayout = article.id === 'presale-custom-layout-change-costs-and-traps-guide';
+        const isHouseEquity = article.id === 'house-equity-loan-refinance-second-mortgage-comparison-2026';
+        const isRepurchaseTax = article.id === 'repurchase-tax-refund-house-and-land-tax-complete-guide';
+        const isSalaryAffordability = article.id === 'how-much-salary-to-buy-15-million-house-mortgage-affordability';
+        const isPresaleClosingFees = article.id === 'presale-house-closing-escrow-attorney-fee-breakdown-and-traps';
         const isNewYouthFormula = article.id === '2026-new-youth-mortgage-rate-limit-and-monthly-payment-formula';
         const isDownPaymentGuide = article.id === 'how-much-down-payment-needed-with-hidden-costs-calculator';
         const isNewYouth = article.id === 'new-youth-mortgage-3-0-complete-guide';
@@ -285,7 +300,412 @@ export function GeoMetadataInjector() {
           }
         ];
 
-        if (isNewYouthFormula) {
+        if (isPublicAreaParking) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '權狀 35 坪的房子公設比 35%，為什麼室內空間感覺不到 20 坪？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '因為權狀坪數＝主建物＋附屬建物（陽台）＋大公＋小公。扣掉 35% 公設比後約剩 22.75 坪，若再扣除前後陽台約 2.5~3 坪，真正能踩在腳底下的室內實坪（主建物）通常只剩下 19.5~20 坪左右！建議看屋時一律用「(總價 - 車位價) ÷ (主建物 + 陽台)」計算真實室內單價。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '「坡道平面車位」跟「機械車位」在銀行房貸鑑價差多少？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '坡道平面車位（坡平）被銀行視為最優質擔保品，鑑價足額 100% 認列且隨屋申請可享最高 8 成、30~40 年同房貸低利率。機械車位與倉儲式車塔因機電設備會隨屋齡折舊且轉手性差，銀行鑑價通常會直接打 7~8 折，甚至部分公股行庫只給保守估值。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '如果單獨向建商或鄰居加購一個「獨立車位」，可以辦 8 成房貸嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '幾乎不行！沒有房屋主建物搭配的獨立車位，多數銀行完全拒貸。少數願意承作的銀行也視同「擔保信貸或週轉貸款」，核貸成數最多 5~6 成、還款年限僅 5~10 年，且利率高達 3.0%~4.5% 起跳。'
+              }
+            }
+          ];
+        } else if (isForeclosureAuction) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買法拍屋真的得在 7 天內繳清全額尾款嗎？籌不出來會怎樣？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '是的！依強制執行法規定，得標人現場繳交 20% 保證金後，必須在拍定次日起算「7 個日曆天內（含六日）」繳清剩餘 80% 尾款！若第 7 天無法全額入帳法院即宣告廢標；日後法院重拍若得標價低於你原本的出價，龐大價差與程序費將直接從你的 20% 保證金中沒收扣抵。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '沒有上千萬現金怎麼買法拍屋？什麼是銀行「法拍代墊款」？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '因為 7 天內法院還沒發「不動產權利移轉證書」，一般房貸無法撥款，必須在「投標前 1~2 週」先找配合銀行預審「法拍代墊款（過橋貸款）」。得標後由銀行暫時無擔保代墊 7~8 成尾款入國庫，期間收取約 5%~7.5% 高利率及 1%~1.5% 代墊開辦費；待領到移轉證書辦妥過戶與抵押權設定後，即轉換成 2.2% 左右的一般低利房貸。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '法拍公告寫「點交」跟「不點交」差在哪裡？新手可以買不點交嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '千萬不要！「點交」代表拍定過戶後若前屋主霸佔不搬，法院會派員強制開鎖清場；「不點交」代表查封前已有合法租約或第三人占有、持分產權，法院只賣產權絕不管趕人，常暗藏海蟑螂假租約或索討天價搬遷費，且多數銀行拒絕承作「不點交」物件代墊款。'
+              }
+            }
+          ];
+        } else if (isSeaSandLeakage) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買中古屋交屋半年後才發現漏水，賣方說過了保固期免責，真的嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '這是誤導！依《民法》第 365 條法定「物之瑕疵擔保責任」，買方在交屋起算「整整 5 年內」只要發現房屋既有滲漏水瑕疵，並於發現當下「6 個月內」以存證信函通知賣方，依然有權依法請求賣方賠償抓漏修繕費（減少價金）！若賣方故意油漆遮醜隱匿，求償時效更長達 15 年！'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '怎麼判斷家裡是不是海砂屋？氯離子超標能要求解約全額退費嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '海砂屋常見徵兆為天花板或樑柱水泥崩落、鋼筋嚴重生鏽膨脹外露。確認需委託合格土木技師公會進行「混凝土鑽心氯離子檢測」（CNS 3090 標準為 0.15 kg/m³）。若嚴重超標危及結構安全，法院實務穩定支持買方主張「解除契約，全額退還購屋價金並賠償裝潢與稅費損失」！'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '銀行房貸對海砂屋的鑑價與貸款成數會怎麼處理？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '各大公私立銀行授信系統皆建有各地建管處公告的「高氯離子（海砂屋）列管社區黑名單」。凡是列管在案之海砂屋，99% 銀行直接全面拒貸，極少數民間機構僅對土地持分核貸 3~4 成且利率破 4%。'
+              }
+            }
+          ];
+        } else if (isIllegalConstruction) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買頂樓加蓋、陽台外推的房子，會被建管處即報即拆嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '要看興建時間與樣態。六都多以基準日（如台北市民國84年1月1日）區分為既存違建與新違建。基準日後的新違建一律即報即拆；基準日前的既存違建雖列管緩拆，但若涉及公共安全（如頂加隔成3間以上套房、阻礙逃生動線或占用防火巷），或拆除後重新翻修擴建，將喪失緩拆資格列為優先強制拆除！'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '頂樓加蓋坪數銀行房貸鑑價會算進去嗎？打幾折？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '建物權狀沒有登記的違建坪數，法律上無所有權，銀行房貸抵押權無法設定。多數公私立銀行對違建的「房價單價估值為 0 元」；少數銀行僅象徵性給予每坪 1~2 萬元的造價殘值折算，且嚴格設有額度上限。買方若以包含違建溢價的總價簽約，核貸成數常從 8 成縮水至 5~6 成，必須準備大筆現金補足自備款！'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '頂樓加蓋或陽台外推發生火災，火險會理賠嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不會理賠！一般房貸投保的住宅火險與地震險，只理賠地政謄本登載的合法主建物與附屬建物。違建若未特別申報加保附屬未登記建物，保險公司依法一毛不賠。若因頂加私接電線走火延燒鄰居，屋主還須負擔全額民事賠償與公共危險、過失致死等重大刑責。'
+              }
+            }
+          ];
+        } else if (isBuyVsRent) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買房 30 年 vs 租屋存股 0050，長期誰的總資產多？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '在「100% 嚴格紀律投資且 30 年不中斷」的純數學假設下，租屋族將自備款 300 萬與初期租金差額全數定期定額投入 0050（以歷史年化 6.5% 計算），30 年終端股票資產可達約 3,850 萬元；而買 1,500 萬房產（年化增值 2.5%）30 年後淨房產約 3,140 萬元，租屋投資帳面多出約 700 萬。但現實中 95% 租屋族無法抗拒人性消費，房貸族反而透過「強迫儲蓄」確保了老後無貸款居所。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '租房每個月只要 2.8 萬，買房要繳 4.5 萬，為什麼不租房就好？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '關鍵在於「通膨效應」！房貸金額是名目固定的，隨著薪資通膨與物價上漲，30 年間房貸實質壓力逐年遞減；但租金會隨通膨持續調漲（年增 2%~2.5%），30 年後原本 2.8 萬的租金將飆漲破 5 萬元。此外，買房繳款中約 73% 是在償還自己的本金（轉為房屋淨值），租金則是 100% 支付給房東的不可逆沉沒成本。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '終身租屋老了真的會租不到房子嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '這是租屋族無法迴避的最大現實風險。台灣民間房東極度抗拒將房屋出租給 60~65 歲以上的單身長者，深怕發生孤獨死、跌倒失能或緊急救護糾紛，高齡租屋市場拒租率超過 80%。若老年無自用住宅，通常只能被迫退往偏鄉老舊套房或依賴高昂的自費安養長照機構。'
+              }
+            }
+          ];
+        } else if (isPresaleEscrow) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '預售屋履約保證 5 大機制中，哪一種在建商倒閉時能拿回 100% 現金？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '只有「價金返還保證」能 100% 拿回全部已繳價金！因為此機制規定在完工交屋前，建商完全不得動用買方繳納的任何一毛錢，全由銀行保管保證。但因建商無法提早取得營建周轉金，全台建案採用率低於 1%；市面最常見的「不動產開發信託」與「價金信託」建商可依進度請款，倒閉時帳戶餘額往往所剩無幾。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '為什麼合約勾選了「價金信託」，建商倒閉捲款銀行卻不賠償？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '因為信託銀行的法定角色是「受託財產管理人」，不是「債務保證人」！銀行的責任只在於建商檢附各期工程發票時，依約撥款給營造廠。當建商蓋到一半倒閉，信託專戶內的錢早已經合法撥付給包商，銀行沒有自掏腰包賠償消費者的義務，買方只能就帳戶剩餘零頭與未完工工地殘值進行清算分配。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買了預售屋，如何自己線上查詢信託專戶是否有收到我的工程款？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '查核 4 步驟：1. 拿出買賣契約書查閱受託銀行名稱與建案信託名稱；2. 進入該承貸銀行官網「預售屋信託查詢專區」；3. 輸入建案代碼、身分證字號與虛擬帳號；4. 每次匯款後 7~10 個工作天內上網對帳，確認款項確實如期入帳，嚴防建商私設私人戶頭截留資金。'
+              }
+            }
+          ];
+        } else if (isEarlyRepayment) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '房貸大額提前還款，選「縮短年限」還是「降低月繳」省更多利息？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '「縮短年限」省下的總利息遠多於「降低月繳」！以 1,000 萬 30 年房貸第 5 年大額還本 100 萬為例：若選擇「縮短年限」，維持原月繳，剩餘年限從 25 年縮短為 21 年 8 個月，總計省下約 58.3 萬元利息；若選擇「降低月繳」，年限維持 25 年，每月少繳 4,350 元，總計省下約 30.5 萬元利息。縮短年限比降低月繳多省下近 28 萬元純利息！'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '提前還房貸會有違約金嗎？綁約期通常多久？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '多數銀行房貸綁約期為撥款後 2 至 3 年。若在綁約期內提前清償全部或部分本金，需按清償金額支付 0.5% ~ 1.5% 不等的違約金。滿 3 年後隨時部分或全額清償皆完全免罰。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '房貸利率約 2.2%，提前還本好、還是存股 0050 或高股息 ETF 划算？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '純數學報酬來看，0050 等大盤指數型 ETF 長期含息年化報酬率約 7%~9%，高於房貸 2.2% 借款成本，長期投資複利滾存增值潛力較大；但提前還款屬於 100% 確定無風險的「確定省息報酬」，心理壓力也大幅減輕。'
+              }
+            }
+          ];
+        } else if (isHauntedHouse) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '什麼是法律上認定的「凶宅」？有哪些法定條件？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依內政部 92 年函釋及實務見解，凶宅需同時符合：1. 發生在賣方產權持有期間；2. 曾發生兇殺或自殺致死等非自然死亡事件（不含老死、猝死或純意外）；3. 發生在建物謄本所載之「專有部分（主建物與附屬建物如私人陽台露台）」。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '從頂樓跳下摔死在 1 樓中庭花園，算凶宅嗎？哪一戶算？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '司法實務採兩段式判定：1. 起跳點：若由頂樓公共平台跳下，無個別專有戶算凶宅；若由特定住戶自家私人陽台跳下，該戶為求死致死起點，判定為凶宅；2. 墜落處：若摔死在大樓公共中庭（全體共有公設），依法不構成特定戶凶宅；但若掉落在 1 樓住戶產權約定專用之庭院露台，該 1 樓戶依法被判定為凶宅。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買到凶宅銀行會核貸嗎？貸款成數會被砍多少？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '各大銀行授信系統內部均建有「凶宅與非自然身故黑名單地址庫」。因擔保品流通處分性極低，公私立行庫普遍採取「直接拒貸」；極少數信合社或民間機構即使承做，成數通常腰斬至 3 成到 5 成，且房貸利率大幅加碼至 3.5%~5% 以上。'
+              }
+            }
+          ];
+        } else if (isOldHouseRenovation) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '2026 翻修 30 年老公寓每坪裝潢預算多少合理？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '2026 年受營造工資、廢棄物清運費調漲影響，25~40 年老公寓全室翻新（打除至紅磚層、水電全換、泥作防水重做）每坪合理行情約 9 萬至 13 萬元（不含家具家電）。30 坪老公寓翻新總預算建議抓 270 萬至 380 萬元。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '老屋翻新最花錢的「四大基礎工程」是哪些？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '四大核心基礎工程佔據老屋翻新預算 50% 以上：1. 拆除與建築廢棄物清運；2. 冷熱水管抽換為不鏽鋼壓接保溫管、全室衛浴粗胚重做彈性水泥防水三道；3. 全室電線抽換為 2.0/5.5mm 安全電線、總開關箱加大至 75A~100A；4. 全室更換高氣密隔音窗與窗框嵌縫防水。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '如何防範「裝潢蟑螂」捲款詐騙？付款比例怎麼抓？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '防範 5 大鐵則：1. 拒絕「一式統包」模糊報價單，要求詳列材料規格型號；2. 開工訂金嚴禁超過 10%；3. 強制採用消保會定型化契約四階段付款原則（簽約10%、泥作水電完成30%、木作油漆完成30%、總驗收20%、保固保留款10%）；4. 查驗經濟部商工登記；5. 明訂逾期完工違約金。'
+              }
+            }
+          ];
+        } else if (isInspection) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買新成屋或預售屋一定要找驗屋公司嗎？自己驗可以嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '自行驗屋僅能看出油漆髒污、門窗刮痕等表層問題；但專業驗屋公司能使用紅外線熱顯像儀、內視鏡、高頻微波水分儀等科技設備，深入檢測牆體暗管漏水、窗框假密閉滲水、地排水泥阻塞、配電盤相位反接等肉眼看不見的致命隱患。若預算許可，交屋前請第三方驗屋公司能省下日後動輒數十萬元的抓漏與裝潢打掉費用。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '2026 全台驗屋行情費用大約多少？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '電梯大樓兩房（室內15坪內）約 10,000 ~ 13,000 元；標準三房（室內16~28坪）約 13,000 ~ 16,000 元；大坪數四房約 1.6 萬 ~ 2.2 萬元；透天別墅約 2.2 萬 ~ 3.5 萬元。複驗費用每次約 3,000 ~ 5,000 元。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '驗屋發現重大缺失，建商推託不修怎麼辦？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依內政部預售屋定型化契約規定，買方享有房屋總價 5% 的交屋保留款（例如 1,500 萬房產保留款高達 75 萬元）。建商在未將缺失改善並經雙方複驗合格前，買方有權暫緩簽字撥付該筆保留款與銀行貸款撥款同意書，以此確保建商積極派工修繕。'
+              }
+            }
+          ];
+        } else if (isPresaleLayout) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '預售屋「客變」是什麼？可以變更哪些項目？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '客變是在建商蓋到該樓層結構前，買方依個人需求提前申請調整：室內非承重隔間牆拆除位移、水電插座開關及220V專用迴路增設、建材設備退換、天花板穿樑套管預留。能直接省下交屋後打牆、重拉暗管等數十萬元的裝潢重複施工費。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '什麼是建商客變的「退料不退工」黑幕？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '當買方退掉建商標配的磁磚、馬桶或廚具時，建商在減帳單上往往只扣除建材的大宗採購材料進價，而施工工資、泥作鋪設費用全數扣留不退。因此若非建材極度不合用，建議保留原建材，直接在其上方覆鋪木地板更省錢。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '找室內設計師客變行情費用是多少？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '2026 年純客變設計出圖服務行情約每坪 1,500 ~ 3,000 元（總價約 3 萬 ~ 6 萬元）；若交屋後由同一家設計公司統包裝潢，多數設計公司提供客變設計費全額折抵工程款的優惠。'
+              }
+            }
+          ];
+        } else if (isHouseEquity) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '什麼是房屋增貸？跟二胎房貸有什麼差別？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '房屋增貸是向原承貸銀行申請將已還清本金或增值部分重新貸出，利率最便宜（約 2.185%~2.45%），年限長達 20~30 年；二胎房貸則是原房貸不動由第二家銀行設定第二順位抵押權，利率較高（約 4.5%~8.5%），年限僅 7~10 年。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '房屋增貸的資金可以拿去買第二間房或當自備款嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '絕對不行！依中央銀行第七波選擇性信用管制與金管會規定，各大行庫嚴格落實貸後資金金流追蹤。若查獲增貸資金在撥款後 6 個月內透過轉帳、提領或親友帳戶流向購屋履保專戶或房市買賣，銀行將立即要求全額收回貸款本金並收取違約金。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '轉貸增貸需要花多少手續費？划算嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '轉貸到新銀行總成本約 1.5 萬至 2.5 萬元（含塗銷違約金、開辦費、地政設定費與代書費）。通常只要新舊房貸年利差達 0.2% 以上、且剩餘貸款年限在 15 年以上，轉貸省下的利息即可在 1~2 年內回本。'
+              }
+            }
+          ];
+        } else if (isRepurchaseTax) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買賣新舊房屋相隔多久以內可以申請重購退稅？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '無論是「先買後賣」或「先賣後買」，舊屋與新屋完成所有權移轉登記（以地政事務所建物登記謄本上的登記日期為準）必須在 2 年以內。若是購買預售屋，因簽約時尚未過戶，是以預售屋完工取得產權移轉登記日起算 2 年。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '大屋換小屋（新買總價較低）可以退稅嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '「土地增值稅」因新購土地地價低於舊屋土地現值扣除土增稅後餘額，依法完全不予退稅；但「房地合一稅」可以依照「新屋總價 ÷ 舊屋總價」的比例退還部分稅額！例如舊屋賣 2,500 萬繳稅 100 萬、新屋買 1,500 萬，可退還 60 萬元（60%）。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '重購退稅的 5 年列管期有哪些地雷會被追回稅金？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '重購後 5 年內，新屋不得出租、不得供營業或設立公司商號、不得轉售或移轉給配偶，且本人或配偶之戶籍絕不可全部遷出！稅捐稽徵機關每年會透過勾稽水電瓦斯與戶政資料進行清查，一旦違規將依法全數追回已退稅額。'
+              }
+            }
+          ];
+        } else if (isSalaryAffordability) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買 1,500 萬的房子月薪要多少才買得起？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依貸款 8 成（1,200 萬元）試算：若申辦 40 年新青安，每月月繳約 35,500 元，個人或雙薪合計月薪至少需 5.9 萬元才能通過銀行 60% DTI 審核，建議月薪達 10 萬元生活較充裕；若為 30 年一般商業房貸，每月月付約 45,500 元，銀行核貸薪資底線約 7.6 萬元，建議家庭月薪 13 萬元以上。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買 2,000 萬的房子需要準備多少自備款現金？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '買 2,000 萬房屋總價，自備款 2 成需 400 萬元；另需準備契稅、代書費、地政規費、仲介服務費（1%~2%）約 50~70 萬元，加上基本裝潢與冷氣家具約 80~120 萬元。因此手頭建議備妥 530 萬至 580 萬元流動資金，切勿將現金全部梭哈。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '什麼是房貸 333 安全法則？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '333 法則是理財規劃的黃金收支比：將每月淨收入分成三等份，1/3 用於房貸還款、1/3 用於食衣住行等日常開銷、1/3 用於儲蓄投資與退休儲備。如此在遇到央行升息或突發醫療開銷時，家庭現金流仍具備充足彈性。'
+              }
+            }
+          ];
+        } else if (isPresaleClosingFees) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '預售屋交屋代書費到底該由誰出？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '所有權移轉登記費（過戶代書費約 1.2~1.8 萬）、抵押權設定代辦費（約 4,500~6,000 元）與實價登錄代辦費（約 2,000~3,000 元）依法約定由買方負擔；但建商原有的建築融資抵押權分戶塗銷費（約 2,000~3,000 元/筆）依法屬於賣方建商義務，嚴禁轉嫁買方！'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '預售屋交屋時建商收的「外管費」合理嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依內政部定型化契約規定，建築基地範圍內的「內管」費用必須由建商全額吸收；基地範圍外的天然氣、自來水、電力「外管費」，若約定由買方負擔，建商代書必須出具公用事業單位之「正式繳費發票或收據正本」實報實銷，不得開立統包一口價。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '預售屋交屋「暫收款」收了 20 萬，什麼時候退還？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '建商代收代付的契稅、代書費、登記規費、印花稅結算後，買方在正式交屋驗收當天，有權要求代書提供所有完稅單據正本與對帳明細表，並落實「多退少補」，通常於核銷後 7 至 14 個工作天內將餘額退還買方指定帳戶。'
+              }
+            }
+          ];
+        } else if (isNewYouthFormula) {
           articleFaqs = [
             {
               '@type': 'Question',
