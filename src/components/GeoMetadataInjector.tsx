@@ -264,6 +264,12 @@ export function GeoMetadataInjector() {
         title = `${article.title}｜台灣房貸指南與試算智庫`;
         description = article.excerpt;
 
+        const isDivorceProperty = article.id === 'divorce-property-division-and-mortgage-guarantor-removal-guide';
+        const isTownhouseVsCondo = article.id === 'townhouse-vs-condo-apartment-30-year-cost-and-mortgage-guide';
+        const isHomeBusinessReg = article.id === 'home-business-registration-tax-and-new-youth-mortgage-traps';
+        const isEarnestOfferEscrow = article.id === 'earnest-money-vs-offer-letter-and-escrow-protection-guide';
+        const isReverseMortgage = article.id === 'reverse-mortgage-elderly-retirement-vs-downsizing-etf-guide';
+        const isUrbanRenewal = article.id === 'urban-renewal-and-old-building-reconstruction-mortgage-guide';
         const isPublicAreaParking = article.id === 'high-public-area-ratio-and-parking-space-mortgage-traps';
         const isForeclosureAuction = article.id === 'foreclosure-auction-house-mortgage-and-eviction-risks-guide';
         const isSeaSandLeakage = article.id === 'sea-sand-house-leakage-warranty-and-mortgage-rejection-guide';
@@ -300,7 +306,169 @@ export function GeoMetadataInjector() {
           }
         ];
 
-        if (isPublicAreaParking) {
+        if (isDivorceProperty) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '婚前付頭期款買房，但婚後一起繳了 10 年房貸，離婚房子怎麼分？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '在法定財產制下，婚前買的房子產權與自然增值仍屬於原買受人，但依《民法》第 1030-2 條，婚後用婚後所得清償的「房貸本金總額」須納入婚後財產計算剩餘財產差額分配，另一半原則上可請求該婚後已還本金差額的一半現金找補。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '離婚協議書寫好房子過戶給對方，怎麼做才能免繳贈與稅與土增稅？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '在《離婚協議書》載明該房產移轉係履行《民法》第 1030-1 條「夫妻剩餘財產差額分配請求權」之給付，或在正式辦理離婚登記前以「夫妻贈與」完成過戶，皆可依法免課贈與稅並申請不課徵土增稅，同時延續原始取得成本。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '離婚協議寫好房貸由對方繳，但我是原本的連帶保證人，銀行不肯解除怎麼辦？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '離婚協議書對銀行無法律拘束力。最徹底的做法是由承接房子的一方憑個人財力向原銀行申請換約塗銷保人，或直接向另一家銀行辦理「單獨名義轉貸」，以新房貸 100% 結清舊房貸。'
+              }
+            }
+          ];
+        } else if (isTownhouseVsCondo) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '透天厝不用繳管理費，持有 30 年真的比電梯大樓省錢嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '兩者 30 年總持有與修繕成本幾乎打平！大樓 30 年管理費約 144 萬元，但透天因坪數較大初始裝潢冷氣多出約 100 萬，加上頂樓防水與外牆拉皮等大修繕須全額自費（約 120 萬元），選擇關鍵應在土地保值性與生活便利性。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '透天厝土地持分這麼大，為什麼申請銀行房貸有時候反而貸不到 8 成？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '常見原因包含：臨路不足 4 米狹巷或私設道路無持分、屋齡逾 35~40 年受限屋齡加年限內規、以及賣方將大量未保存登記違建增建灌入售價，但銀行對違建坪數鑑價一律計為 0 元，導致核貸成數縮水至 6~7 成。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '家裡有買電動車打算裝充電樁，買透天跟買大樓差很多嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '透天厝自有車庫產權獨立，無須經管委會同意即可申請電表安裝充電樁；非新落成之電梯大樓則常因老社區管委會安全顧慮或電力容量不足難以加裝。'
+              }
+            }
+          ];
+        } else if (isHomeBusinessReg) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '把個人工作室或公司營業登記設在「新青安房貸」的自住房，會被取消補貼嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '風險極高！新青安房貸限本人自住不得出租或營業使用，經公股行庫大數據勾稽查獲設立公司行號稅籍，將被撤銷政府 0.375% 利息補貼、追繳已領補貼款項，並改回一般房貸利率。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '自用住宅設公司營業登記，房屋稅跟地價稅會變貴幾倍？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '若未主動申請按實際面積比例課稅，房屋稅將由單一自住 1.0%（一般自住 1.2%）暴漲至營業用 3.0%（約 2.5~3 倍）；地價稅由自用千分之 2 暴漲至一般用地千分之 10 起跳（暴漲 5 倍以上）。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '如果真的只能把公司設在家裡，要怎麼合法申請「1/6 最小面積比例」節稅？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '若僅在家用書房辦公、無招牌與實體門市，可主動向地方稅捐稽徵處申請「按實際營業面積比例課稅」，法定最低僅就該層樓 1/6 面積課徵營業稅率，其餘 5/6 仍保留自用住宅優惠稅率。'
+              }
+            }
+          ];
+        } else if (isEarnestOfferEscrow) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '看房議價一定要拿 10 萬現金下「斡旋金」嗎？可以改簽「要約書」嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不用！依據公平交易委員會與內政部規定，房仲在收取斡旋金前有法定義務告知買方有權自由選擇免付現金的《內政部版要約書》。但要約書一旦屋主簽名同意成交，契約即成立，買方若反悔違約最高可能賠償買賣總價 3% 的違約金。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '付了斡旋金後還沒談成，可以臨時反悔退還全部 10 萬元嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '可以！只要在屋主尚未簽名承諾出售（尚未轉定）前或超過斡旋有效期限仍未成交，買方隨時有權書面通知房仲撤回議價委託，房仲依法必須全額無息退還斡旋金。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買中古屋一定要花錢辦「價金履約保證」嗎？費用誰出？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '強烈建議辦理！履保手續費為成交總價萬分之 6（0.06%），通常買賣雙方各半負擔。所有價金在房子過戶並點交給買方前均鎖在銀行獨立信託專戶，能 100% 防止屋主一屋二賣或遭查封捲款。'
+              }
+            }
+          ];
+        } else if (isReverseMortgage) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '2026 年申請「以房養老」（逆向抵押房貸）需要幾歲？利率和成數多少？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '各大公股銀行多要求借款人年滿 60 歲或 65 歲以上，貸款最高成數約銀行鑑價金額 5~7 成，最長期限 30 年（或年齡加年限達 95 歲），2026 年參考年利率約 2.35% ~ 2.75%。借款人存活期間無需償還本金與現金利息，每月固定領取生活費。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '為什麼辦了以房養老，過了幾年後每個月實領的生活費越來越少？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '因為每月銀行撥款會計入累計本金按月計息，並直接從次月撥款中內扣利息。為避免生活費被利息吃光，銀行設有「利息內扣上限為每月撥款金額 1/3」的保護條款，超出部分掛帳留待未來處分房子時一併結清。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '爸媽辦了以房養老過世後，房子會直接被銀行收走充公嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不會充公！房屋產權仍屬合法繼承人。子女可選擇清償實際已撥付的本金與累計利息取回房子，或出售房子清償欠款後，剩餘房屋增值價差全數歸子女所有。'
+              }
+            }
+          ];
+        } else if (isUrbanRenewal) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買 40 年雙北老公寓等都更或危老重建，真的還能「室內一坪換一坪還送車位」嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '2026 年僅剩少數新屋單價 130 萬以上的蛋黃精華區有機會談成。因目前營造造價飆破每坪 22~28 萬，非蛋黃區新屋賣價若低於每坪 65~70 萬，地主多半只能舊權狀換新權狀（扣公設後室內變小），或自掏腰包補貼數百萬元找補差價。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '「都市更新（都更）」跟「危老重建」最大差別在哪裡？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '都更需要較大基地面積（通常約 300 坪以上），走審議程序耗時 5~15 年，但只需約 80%~85% 多數同意即可依法處理釘子戶；危老重建無最小基地限制且 3~6 個月即可過件，但必須取得 100% 全體地主一致同意。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '都更拆房子期間長達 3~4 年，原本背的房貸還要繼續繳嗎？誰付租金？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '最常見由建商透過信託專戶先行代償塗銷舊房貸，待完工交屋後再扣抵或重辦新房貸；拆建期間建商則依合約提供每戶每月約 2.5 萬~4.5 萬元的拆遷安置租金補貼。'
+              }
+            }
+          ];
+        } else if (isPublicAreaParking) {
           articleFaqs = [
             {
               '@type': 'Question',

@@ -1207,7 +1207,7 @@ function getArticleCategory(id: string, title: string) {
   if (id.includes('top-6-banks') || id.includes('negotiate') || id.includes('bank') || id.includes('credit') || id.includes('evaluation') || id.includes('small-apartment') || id.includes('apartment') || id.includes('dti') || id.includes('dbr') || id.includes('personal-loan') || id.includes('superficies') || title.includes('六大銀行') || title.includes('鑑價') || title.includes('聯徵') || title.includes('銀行法') || title.includes('套房') || title.includes('72-2') || title.includes('公寓') || title.includes('老屋') || title.includes('負債比') || title.includes('收支比') || title.includes('信貸') || title.includes('地上權') || title.includes('降息') || title.includes('利率怎麼談') || title.includes('拒貸') || title.includes('法拍')) {
     return { key: 'bank', label: '銀行授信與鑑價', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' };
   }
-  if (id.includes('youth') || id.includes('first-time') || id.includes('presale') || id.includes('under-table') || id.includes('retainage') || id.includes('seventh-wave') || id.includes('principal-vs-equal') || title.includes('首購') || title.includes('新青安') || title.includes('10-million') || title.includes('1200w') || title.includes('預售屋') || title.includes('對保') || title.includes('AB約') || title.includes('假合約') || title.includes('保留款') || title.includes('攤還')) {
+  if (id.includes('youth') || id.includes('first-time') || id.includes('presale') || id.includes('under-table') || id.includes('retainage') || id.includes('seventh-wave') || id.includes('principal-vs-equal') || id.includes('earnest-money') || title.includes('首購') || title.includes('新青安') || title.includes('10-million') || title.includes('1200w') || title.includes('預售屋') || title.includes('對保') || title.includes('AB約') || title.includes('假合約') || title.includes('保留款') || title.includes('攤還') || title.includes('斡旋') || title.includes('成屋價金履保')) {
     return { key: 'youth', label: '首購與新青安', badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200' };
   }
   if (id.includes('tax') || id.includes('inheritance') || id.includes('gift') || title.includes('稅') || title.includes('繼承') || title.includes('贈與')) {
@@ -1487,7 +1487,7 @@ export function ArticleDetailPage() {
       </div>
 
       {/* 針對情境式長尾專文，直接在文末／文中嵌入專屬互動工具 (Content-led Tool Embedding) */}
-      {(article.id === 'buy-vs-rent-house-30-year-asset-comparison-simulator' || article.id === 'mortgage-early-repayment-shorten-term-vs-lower-monthly-payment' || article.id === 'early-repay-vs-invest-0050') && (
+      {(article.id === 'reverse-mortgage-elderly-retirement-vs-downsizing-etf-guide' || article.id === 'buy-vs-rent-house-30-year-asset-comparison-simulator' || article.id === 'mortgage-early-repayment-shorten-term-vs-lower-monthly-payment' || article.id === 'early-repay-vs-invest-0050') && (
         <div className="my-10 bg-slate-50 border-2 border-indigo-200 rounded-3xl p-5 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4 text-xs font-bold text-indigo-700 uppercase tracking-wider">
             <Calculator className="w-4 h-4 text-indigo-600" />
@@ -1497,7 +1497,7 @@ export function ArticleDetailPage() {
         </div>
       )}
 
-      {(article.id === 'house-equity-loan-refinance-second-mortgage-comparison-2026' || article.id === 'mortgage-refinance-vs-second-mortgage') && (
+      {(article.id === 'divorce-property-division-and-mortgage-guarantor-removal-guide' || article.id === 'house-equity-loan-refinance-second-mortgage-comparison-2026' || article.id === 'mortgage-refinance-vs-second-mortgage') && (
         <div className="my-10 bg-slate-50 border-2 border-indigo-200 rounded-3xl p-5 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4 text-xs font-bold text-indigo-700 uppercase tracking-wider">
             <Calculator className="w-4 h-4 text-indigo-600" />
@@ -1517,7 +1517,7 @@ export function ArticleDetailPage() {
         </div>
       )}
 
-      {(article.id === '2026-new-youth-mortgage-rate-limit-and-monthly-payment-formula' || article.id === 'new-youth-mortgage-complete-guide-2026') && (
+      {(article.id === 'home-business-registration-tax-and-new-youth-mortgage-traps' || article.id === '2026-new-youth-mortgage-rate-limit-and-monthly-payment-formula' || article.id === 'new-youth-mortgage-complete-guide-2026') && (
         <div className="my-10 bg-slate-50 border-2 border-indigo-200 rounded-3xl p-5 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4 text-xs font-bold text-indigo-700 uppercase tracking-wider">
             <Calculator className="w-4 h-4 text-indigo-600" />
@@ -1527,7 +1527,7 @@ export function ArticleDetailPage() {
         </div>
       )}
 
-      {(article.id === 'high-public-area-ratio-and-parking-space-mortgage-traps' || article.id === 'foreclosure-auction-house-mortgage-and-eviction-risks-guide' || article.id === 'sea-sand-house-leakage-warranty-and-mortgage-rejection-guide' || article.id === 'illegal-construction-rooftop-balcony-extension-mortgage-risks' || article.id === 'presale-escrow-trust-guarantee-unfinished-building-protection' || article.id === 'haunted-house-unnatural-death-legal-definition-and-mortgage-risks' || article.id === 'old-house-renovation-costs-per-ping-and-budget-traps-guide' || article.id === 'house-inspection-costs-checklist-and-defect-guide' || article.id === 'presale-custom-layout-change-costs-and-traps-guide' || article.id === 'repurchase-tax-refund-house-and-land-tax-complete-guide' || article.id === 'presale-house-closing-escrow-attorney-fee-breakdown-and-traps' || article.id === 'how-much-down-payment-needed-with-hidden-costs-calculator' || article.id === 'first-time-home-buyer-10-hidden-costs-checklist' || article.id === 'hidden-costs-of-buying-a-house') && (
+      {(article.id === 'townhouse-vs-condo-apartment-30-year-cost-and-mortgage-guide' || article.id === 'earnest-money-vs-offer-letter-and-escrow-protection-guide' || article.id === 'urban-renewal-and-old-building-reconstruction-mortgage-guide' || article.id === 'high-public-area-ratio-and-parking-space-mortgage-traps' || article.id === 'foreclosure-auction-house-mortgage-and-eviction-risks-guide' || article.id === 'sea-sand-house-leakage-warranty-and-mortgage-rejection-guide' || article.id === 'illegal-construction-rooftop-balcony-extension-mortgage-risks' || article.id === 'presale-escrow-trust-guarantee-unfinished-building-protection' || article.id === 'haunted-house-unnatural-death-legal-definition-and-mortgage-risks' || article.id === 'old-house-renovation-costs-per-ping-and-budget-traps-guide' || article.id === 'house-inspection-costs-checklist-and-defect-guide' || article.id === 'presale-custom-layout-change-costs-and-traps-guide' || article.id === 'repurchase-tax-refund-house-and-land-tax-complete-guide' || article.id === 'presale-house-closing-escrow-attorney-fee-breakdown-and-traps' || article.id === 'how-much-down-payment-needed-with-hidden-costs-calculator' || article.id === 'first-time-home-buyer-10-hidden-costs-checklist' || article.id === 'hidden-costs-of-buying-a-house') && (
         <div className="my-10 bg-slate-50 border-2 border-indigo-200 rounded-3xl p-5 sm:p-8 shadow-sm">
           <div className="flex items-center gap-2 mb-4 text-xs font-bold text-indigo-700 uppercase tracking-wider">
             <Calculator className="w-4 h-4 text-indigo-600" />
