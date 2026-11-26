@@ -264,6 +264,12 @@ export function GeoMetadataInjector() {
         title = `${article.title}｜台灣房貸指南與試算智庫`;
         description = article.excerpt;
 
+        const isUnmarriedCouple = article.id === 'unmarried-couple-joint-house-purchase-and-registration-guide';
+        const isBuyDirectOwner = article.id === 'buy-house-directly-from-owner-fsbo-escrow-and-mortgage-guide';
+        const isMortgageDefaultRescue = article.id === 'mortgage-default-and-hardship-relief-rescue-guide-2026';
+        const isFloorSelection = article.id === 'buying-house-floor-selection-traps-and-valuation-guide';
+        const isCoOwnedProperty = article.id === 'co-owned-inherited-property-sale-and-mortgage-rejection-guide';
+        const isSocialHousingLandlord = article.id === 'social-housing-landlord-tax-breaks-and-rent-subsidy-guide-2026';
         const isDivorceProperty = article.id === 'divorce-property-division-and-mortgage-guarantor-removal-guide';
         const isTownhouseVsCondo = article.id === 'townhouse-vs-condo-apartment-30-year-cost-and-mortgage-guide';
         const isHomeBusinessReg = article.id === 'home-business-registration-tax-and-new-youth-mortgage-traps';
@@ -306,7 +312,169 @@ export function GeoMetadataInjector() {
           }
         ];
 
-        if (isDivorceProperty) {
+        if (isUnmarriedCouple) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '未婚情侶一起買房，應該「共同持有」還是「單獨登記在一人名下」比較好？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '最推薦單獨登記在收入與信用較佳的一方名下，並同步幫未登記方辦理地政預告登記及簽署書面合資購屋協議書，兼顧保留另一半新青安首購資格與防止私自偷賣抵押。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '沒結婚但幫另一半出了一半頭期款，辦「預告登記」要花多少錢？真的不能偷賣嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依《土地法》第 79 條之 1，向地政事務所辦理預告登記免政府規費；註記後未經未登記方書面同意與印鑑證明，登記名義人無法私自出售、贈與或設定抵押權。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '情侶單獨登記買「新青安房貸」，另一半每個月轉帳分攤房貸會被當成違規出租嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '只要登記名義人本人實際設籍自住即符合規定，但另一半每月轉帳備註應寫家用分攤或合資款，切勿備註房租以免觸發公股銀行大數據稽查誤判為違規出租。'
+              }
+            }
+          ];
+        } else if (isBuyDirectOwner) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '不透過房仲、直接跟「屋主自售」買房，自己也能辦銀行「價金履約保證」嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '可以！透過合格執業地政士（代書）即可向銀行體系建經公司開立獨立價金履約保證專戶，費用同樣為成交總價萬分之 6（買賣各半），能 100% 保障過戶點交前之價金安全。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買屋主自售房子，如果屋主堅持用他認識的代書怎麼辦？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '買方支付過戶代書費原則上有權指定代書；若屋主堅持使用其認識代書，買方應多花約 6,000~10,000 元聘請自己的協辦代書（雙代書制）共同審約核證與監督履保入帳。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '屋主自售合約寫「現況交屋」，交屋後發現嚴重漏水或海砂屋還能求償嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '可以！依《民法》物之瑕疵擔保規定，屋主對刻意隱瞞之重大瑕疵仍須負 5 年瑕疵擔保責任（發現後 6 個月內通知），簽約前務必要求親簽《建物現況確認書》。'
+              }
+            }
+          ];
+        } else if (isMortgageDefaultRescue) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '房貸突然繳不出來，遲繳幾天會上聯徵信用不良？多久會被法院拍賣？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '遲繳 1~7 天內補款通常不上聯徵；遲繳滿 30 天將報送聯徵逾期紀錄；遲繳滿 90 天銀行可行使加速條款列報呆帳並聲請查封拍賣，通常 6~12 個月內進入強制拍賣程序。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '失業或寬限期剛到繳不起房貸，可以直接找原銀行申請「展延寬限期」嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '可以！務必在尚未上聯徵遲繳前至少 1 個月攜帶失業或變故證明主動聯繫原銀行申請暫緩還本 1~2 年或拉長剩餘年限回 30 年，正常契約變更不傷聯徵且月付金可降幅近半。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '房子被銀行聲請法院拍賣後，是不是欠銀行的房貸就一筆勾銷兩清了？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不是！台灣房貸為無限追索權債務，若強制拍賣賤賣所得不足清償房貸本息與違約金，差額銀行可換發債權憑證強制扣押薪資 1/3，故自行降價急售止血遠勝遭拍賣。'
+              }
+            }
+          ];
+        } else if (isFloorSelection) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買大樓 2 樓真的會爆屎管淹水嗎？新建案還會有這個問題嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '屋齡 15 年以上老舊大樓多在 2 樓天花板管線轉折，較易發生阻塞倒灌；但近 10 年新建案多將主幹管改至 B1 地下室轉折並為 2 樓做獨立排污管，簽約前查驗管線竣工圖即可確認。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '高樓層大樓的「中繼水箱層」大概在幾樓？哪一層最吵？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '超過 15 層（逾 50 公尺）之高層大樓多將中繼水箱與加壓馬達設於 12~15 樓，受低頻震動噪音與潮濕影響最大的是中繼層的正上方與正下方兩層樓。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買 4 樓或車道上方戶，銀行房貸成數會被砍嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不會影響貸款成數上限（優質首購照樣可貸 8 成），但銀行鑑價系統會套用約 2%~5% 的樓層減價調整率；只要成交總價已反映折讓，銀行鑑價即可足額核貸。'
+              }
+            }
+          ];
+        } else if (isCoOwnedProperty) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '兄弟姊妹共同繼承老家房子，有一個人死不肯簽名賣掉怎麼辦？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '只要同意出售的共有人滿足《土地法》第 34 條之 1 門檻（人數與持分雙過半，或合計持分逾 2/3），即可合法發動多數決強賣整棟房屋，經書面通知給予 15 天優先購買權後即可過戶並提存其價金於法院。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '如果只有兩個兄弟各持分 1/2（人數沒過半），想賣老家變現怎麼辦？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '任何一位共有人皆可依《民法》第 824 條向法院提起分割共有物訴訟。因單棟房屋無法原物分割，法院通常會判決「變價分割」，公開拍賣後按持分比例分配現金。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '拿自己繼承的「1/3 房屋持分權狀」可以去銀行辦房貸借錢嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '99% 公私立銀行因產權不完整會直接拒貸。最佳解方是由承接手足簽訂買賣合約買斷 100% 完整產權，透過代書同步辦理過戶與一般低利房貸（約 2.2%）撥款給其他手足。'
+              }
+            }
+          ];
+        } else if (isSocialHousingLandlord) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '房東可以在租約裡寫「禁止房客申請 300 億租金補貼」或要求漲租轉嫁稅金嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不行！依內政部住宅租賃定型化契約規定，禁止申請補貼、禁止入籍或轉嫁房東稅賦之特約依法絕對無效，若房東以此威脅扣押金或漲租，最高可處 30 萬至 50 萬元罰鍰。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '房客申請租金補貼後，房東變成「公益出租人」可以省下多少稅？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '公益出租人享每屋每月 15,000 元綜所稅免稅額（超出部分再扣 43% 費用）、房屋稅由囤房稅 2.0 最高 4.8% 直降為 1.2%、地價稅降回千分之 2；加入社宅包租代管扣除額更達 60% 並享每年最高 1 萬元修繕補助。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '我買的是「新青安房貸」房子，如果加入社宅包租代管或當公益出租人會被追稅撤銷嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '絕對會！新青安嚴限借款人本人自住不得任何形式出租，房客申請租金補貼將觸發跨部會大數據稽查，銀行將立刻撤銷政府 0.375% 補貼、追繳已領補貼息並改按一般利率計息。'
+              }
+            }
+          ];
+        } else if (isDivorceProperty) {
           articleFaqs = [
             {
               '@type': 'Question',
