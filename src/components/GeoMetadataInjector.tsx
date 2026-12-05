@@ -264,6 +264,12 @@ export function GeoMetadataInjector() {
         title = `${article.title}｜台灣房貸指南與試算智庫`;
         description = article.excerpt;
 
+        const isSeniorAgeMortgage = article.id === 'senior-age-50-60-mortgage-approval-and-years-limit-guide';
+        const isHomeFireEarthquake = article.id === 'home-fire-and-earthquake-insurance-mortgage-guide-2026';
+        const isRealPriceReg = article.id === 'real-price-registration-2-0-price-manipulation-and-parking-calc-guide';
+        const isNimbyValuation = article.id === 'nimby-facilities-property-valuation-and-mortgage-impact-guide';
+        const isPresaleDelay = article.id === 'presale-delayed-handover-compensation-and-cancellation-guide';
+        const isBuyWithTenant = article.id === 'buying-house-with-existing-tenant-lease-and-mortgage-guide';
         const isUnmarriedCouple = article.id === 'unmarried-couple-joint-house-purchase-and-registration-guide';
         const isBuyDirectOwner = article.id === 'buy-house-directly-from-owner-fsbo-escrow-and-mortgage-guide';
         const isMortgageDefaultRescue = article.id === 'mortgage-default-and-hardship-relief-rescue-guide-2026';
@@ -312,7 +318,169 @@ export function GeoMetadataInjector() {
           }
         ];
 
-        if (isUnmarriedCouple) {
+        if (isSeniorAgeMortgage) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '55歲或60歲買房，受限銀行「年齡＋年限≦75」真的只能貸 15~20 年嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不一定！大型民營銀行、壽險房貸與農漁會普遍可放寬至年齡加年限 80~85，若搭配穩定薪轉之成年子女作保或成為財管 VIP 客戶，55~60 歲仍有機會爭取 25~30 年期房貸。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '已經退休沒有公司薪轉，銀行會直接拒貸嗎？可以拿什麼當財力證明？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不會直接拒貸！銀行認列公教月退俸、勞保老年年金、上市櫃股票與 ETF 股利憑單、存放滿 6 個月定存單、儲蓄險保單價值及名下房產合法租約與租金入帳存摺作為財力證明。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '50~60歲買房，銀行要求我加保「房貸壽險」才能放寬年限，一定要買嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不需要！金管會嚴禁銀行以投保房貸壽險作為核貸搭售條件，高齡投保房貸壽險保費極高，若資產充裕可直接拒絕搭售。'
+              }
+            }
+          ];
+        } else if (isHomeFireEarthquake) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '辦房貸一定要買「住宅火災及地震基本險」嗎？可以自己上網投保不跟銀行買嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '房貸契約強制投保直至繳清為止，但可拒絕銀行指定產險公司，自行於產險官網線上投保享優惠，只要將抵押權人填寫為貸款銀行並回傳保單即可。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '房貸綁定的「基本地震險」如果遇上大地震牆壁龜裂、裝潢毀損有理賠嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '沒有！基本地震險僅於房屋全損（倒塌或紅單拆除）時理賠最高 150 萬元，想保障牆壁龜裂、磁磚剝落與裝潢需額外加保輕損地震險。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '地震把有房貸的房子震垮全倒，基本地震險理賠的 150 萬元會進屋主口袋嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '因抵押權人條款，150 萬元理賠金會優先給付貸款銀行沖抵剩餘房貸本金（僅 20 萬元臨時住宿費給屋主），不足清償之房貸仍須繼續償還。'
+              }
+            }
+          ];
+        } else if (isRealPriceReg) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '看實價登錄 2.0 查房價，為什麼一定要「自己扣掉車位坪數」重算單價？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '車位坪數單價遠低於住宅本身，未扣除會導致單價失真或受壓低車位價灌高房價手法誤導。正確公式為：（總價－合理車位行情）÷（總坪數－車位坪數）。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '實價登錄備註欄寫了哪些字眼，代表這筆高價紀錄有灌水水分不能照單全收？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '須排除或折減含裝潢家具家電、預售屋解約註記、親友員工特殊交易、含頂加增建大露台及含高額附贈折讓等 5 類異常紀錄。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '用實價登錄算出合理行情後，買中古屋第一次出價應該從幾折開始談？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '建議排除異常值算出扣車位中位數並依樓層屋況微調後，第一口從合理行情 90%~93% 試探出價，最高底線不宜超過近期合理最高實登價 103%~105% 以免銀行鑑價不足。'
+              }
+            }
+          ];
+        } else if (isNimbyValuation) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '房子旁邊有福地（公墓）、加油站或私人宮廟，銀行房貸成數真的會被砍嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '會！銀行現勘若發現物件緊鄰福地殯葬設施、正隔壁為加油站或同棟一樓為私人神壇，常列為高抗性物件將成數下修至 6~7 成，部分銀行甚至直接拒貸。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買在高架橋旁邊或屋內式變電所附近，銀行鑑價會大打折嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '與高架橋面齊平之低樓層（約 3~6 樓）銀行鑑價常減價 3%~8%，12 樓以上影響較小；現代屋內式密閉變電所多可正常核貸 8 成，但仍應提前初估確認鑑價金額。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '房仲提供的《不動產說明書》沒有寫到有嫌惡設施，就代表附近一定沒有嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不一定！現行法規僅強制揭露周邊半徑 300 公尺內之特定嫌惡設施，買方應自行以衛星地圖檢視半徑 1 公里環境並於不同時段實地勘查。'
+              }
+            }
+          ];
+        } else if (isPresaleDelay) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '預售屋建商發公文說「因為缺工缺料」要延遲交屋一年，真的可以免賠嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不行！台灣法院與消保實務均認定缺工缺料與原物料上漲屬建商商業經營風險，絕非不可抗力免責事由，建商仍須按日賠償法定遲延利息。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '預售屋延遲交屋的「每日萬分之 5」遲延利息怎麼算？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '公式為「買方已繳所有房地價款 × 0.0005 × 逾期天數」，換算年息高達 18.25%，買方可依法要求於交屋尾款中全額折抵扣款。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '預售屋建商延遲超過多久，買方可以要求「無條件解約退房」並討違約金？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依《預售屋買賣定型化契約》，建商無正當理由逾期超過 3 個月仍未取得使用執照即視同違約，買方得解除契約並請求最高房地總價 15% 之違約金。'
+              }
+            }
+          ];
+        } else if (isBuyWithTenant) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買下「帶租約」的中古屋，過戶拿到權狀後可以叫原房客搬走嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '原則上不行！依《民法》第 425 條買賣不破租賃，5 年內定期租約過戶後對新屋主依然有效，僅超過 5 年未公證長約或不定期租約不受拘束。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買「帶租約」的房子，可以申請 2026 新青安 1.775% 房貸嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '絕對不行！新青安嚴格限定本人自住不得出租，帶租約交屋不僅銀行現勘會拒貸，事後查獲更會撤銷補貼追繳利息；想辦新青安務必約定騰空點交。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買帶租約的房子，原本房客繳給前屋主的「2 個月押金」怎麼辦？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '交屋時應請代書直接從賣方尾款扣除押金轉交新屋主保管，按日拆分當月租金並由買賣雙方與房客簽署租賃權及押金移轉確認書。'
+              }
+            }
+          ];
+        } else if (isUnmarriedCouple) {
           articleFaqs = [
             {
               '@type': 'Question',
