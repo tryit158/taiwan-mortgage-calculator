@@ -264,6 +264,9 @@ export function GeoMetadataInjector() {
         title = `${article.title}｜台灣房貸指南與試算智庫`;
         description = article.excerpt;
 
+        const isLuxuryCap40M = article.id === 'luxury-housing-mortgage-cap-40-million-threshold-guide-2026';
+        const isLandIncrementTax = article.id === 'land-value-increment-tax-once-in-lifetime-vs-one-house-guide';
+        const isRenovationPermit = article.id === 'interior-renovation-permit-rules-fines-and-costs-guide-2026';
         const isSeniorAgeMortgage = article.id === 'senior-age-50-60-mortgage-approval-and-years-limit-guide';
         const isHomeFireEarthquake = article.id === 'home-fire-and-earthquake-insurance-mortgage-guide-2026';
         const isRealPriceReg = article.id === 'real-price-registration-2-0-price-manipulation-and-parking-calc-guide';
@@ -318,7 +321,88 @@ export function GeoMetadataInjector() {
           }
         ];
 
-        if (isSeniorAgeMortgage) {
+        if (isLuxuryCap40M) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '2026 央行「高價住宅（豪宅限貸令）」各縣市門檻是多少？首購也會被砍成 3 成嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '台北市 7,000 萬元以上、新北市 6,000 萬元以上、其餘縣市（桃園新竹台中台南高雄等）一律 4,000 萬元以上，不論首購或換屋貸款成數最高僅 3 成且無寬限期。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '我買台中房子成交合約寫 3,950 萬，但銀行鑑價超過 4,000 萬，會被當成豪宅砍到 3 成嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '會！央行認定採買賣合約總價與銀行鑑價兩者取其高，只要任一項達 4,000 萬元以上即受豪宅限貸 3 成管制，簽約前務必先找銀行初估鑑價。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '為了避開 4,000 萬豪宅線，可以把房子跟兩個車位「拆成兩份合約」分別購買嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不行！同一建物門牌併同購置之法定車位依法必須與房屋合併計算總價，合法做法應為減少購買車位數或改買無灌水裝潢空屋以確實低於門檻。'
+              }
+            }
+          ];
+        } else if (isLandIncrementTax) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '賣房申請土地增值稅 10% 自用優惠，「一生一次」跟「一生一屋」最大的差別是什麼？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '一生一次限用 1 次、無設籍年限與戶數限制（前 1 年無出租營業）；一生一屋不限次數但須先用完一生一次，且須名下僅此一屋、連續持有設籍滿 6 年且前 5 年無出租營業。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '先生已經用過「一生一次」土增稅優惠，賣先生名下的老房子還能怎麼合法省稅？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '若太太尚未用過一生一次，可先辦理免贈與稅且暫不課徵土增稅之夫妻贈與過戶給太太，符合設籍與前 1 年無出租營業條件後由太太名義出售申請 10% 優惠稅率。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '為了換屋賣掉老家繳了 100 萬土增稅，聽說可以申請「重購退稅」全額退回來是真的嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '是真的！2 年內完成自用住宅重購且新屋土地現值超過原屋出售現值減去土增稅餘額者，可申請退還土增稅，惟新屋須設籍自住列管滿 5 年。'
+              }
+            }
+          ];
+        } else if (isRenovationPermit) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '我買的是 15 層大樓的 3 樓，裝潢做木作天花板和改隔間，需要申請「室內裝修許可證」嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '需要！法規係以整棟建物總樓層 6 樓（含）以上認定，動到固定天花板、牆面裝修、逾 1.2 公尺固定隔屏或變更隔間牆皆強制申請，違者最高罰 6 萬至 30 萬元並勒令停工。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '住在 6 樓以上電梯大樓，做哪些「輕裝潢」可以合法不用申請室內裝修許可證？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '全室油漆、貼壁紙、鋪設超耐磨或 SPC 地板、窗簾燈具、無天花板明管設計、擺放活動家具及不移位管線之廚具衛浴更換，皆屬合法免申請輕裝潢。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '申請一次住宅「室內裝修許可證」大概需要多少費用與時間？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '90 坪以下住家採簡易審查行情約 5 萬至 9 萬元、耗時 2 至 4 週；若涉 11 樓以上變更消防灑水頭或大坪數兩階段審查，費用約 10 萬至 18 萬元且需 1.5 至 2.5 個月。'
+              }
+            }
+          ];
+        } else if (isSeniorAgeMortgage) {
           articleFaqs = [
             {
               '@type': 'Question',
