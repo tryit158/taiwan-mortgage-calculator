@@ -264,6 +264,12 @@ export function GeoMetadataInjector() {
         title = `${article.title}｜台灣房貸指南與試算智庫`;
         description = article.excerpt;
 
+        const isInheritWithMortgage = article.id === 'inheriting-house-with-existing-mortgage-and-estate-tax-guide';
+        const isJobChangeMortgage = article.id === 'job-change-probation-parental-leave-mortgage-approval-guide';
+        const isCondoHoaEvCharger = article.id === 'condo-hoa-management-fee-ev-charger-and-reserve-fund-guide';
+        const isMinorChildHouse = article.id === 'buying-house-under-minor-child-name-gift-tax-and-mortgage-guide';
+        const isFarmhouseMortgage = article.id === 'farmhouse-agricultural-land-and-hillside-mortgage-rules-guide';
+        const isContractCancel = article.id === 'home-purchase-contract-cancellation-cooling-off-period-penalty-guide';
         const isLuxuryCap40M = article.id === 'luxury-housing-mortgage-cap-40-million-threshold-guide-2026';
         const isLandIncrementTax = article.id === 'land-value-increment-tax-once-in-lifetime-vs-one-house-guide';
         const isRenovationPermit = article.id === 'interior-renovation-permit-rules-fines-and-costs-guide-2026';
@@ -321,7 +327,169 @@ export function GeoMetadataInjector() {
           }
         ];
 
-        if (isLuxuryCap40M) {
+        if (isInheritWithMortgage) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '父母過世留下還有房貸的房子，銀行會立刻抽銀根查封嗎？能先辦繼承過戶嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不會立刻查封，地政繼承過戶亦不受抵押權影響。惟原扣款帳戶於死亡通報後會凍結，繼承人須於 1 個月內主動聯絡銀行改由臨櫃匯款維持正常繳息，再辦理債務承擔換約。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '繼承父母留下的房屋時，尚未繳清的銀行房貸可以拿來扣除遺產稅嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依《遺產及贈與稅法》第 17 條可 100% 全額自遺產總額扣除，務必向原貸款銀行申請截至死亡當日之房貸餘額證明書併同報稅。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '繼承帶房貸房屋，最容易逾期遭重罰的法定死線是多久？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '負債大於資產應於知悉繼承起 3 個月內聲請拋棄繼承；決定繼承者須於死亡日起 6 個月內完成遺產稅申報與地政繼承登記。'
+              }
+            }
+          ];
+        } else if (isJobChangeMortgage) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買房對保前剛換工作、還在 3 個月試用期，銀行一定會拒貸嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不一定！同產業無縫跳槽上市櫃或百大外商且空窗期短者，許多銀行可合併採計前職年資，備齊勞保異動明細、錄取通知、前兩年扣繳憑單與資產證明仍有機會核貸 8 成。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '正在申請「育嬰留職停薪」領 8 成育嬰津貼，可以自己申辦新青安或一般房貸嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '絕大多數銀行不採計育嬰津貼為常態收入，建議改由在職配偶擔任借款人，或附上原公司復職證明並由在職配偶擔任保證人併計家庭總所得。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '銀行已經核准房貸也完成對保簽約，在撥款前可以立刻提離職嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '千萬不可！銀行撥款前 1~3 天常會再次撥前照會或查核勞保，若發現已離職退保恐遭緊急凍結撥款導致交屋違約，務必等撥款入帳後再離職。'
+              }
+            }
+          ];
+        } else if (isCondoHoaEvCharger) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買中古大樓交屋後，才發現前屋主欠繳管理費，新屋主一定要幫忙付嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依法不當然移轉給買方，但簽約應明訂交屋日前費用由賣方結清，交屋日請代書查驗管委會無欠費證明並自履保尾款扣除欠額以防遭社區刁難。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買房看屋時要怎麼快速判斷「社區管委會與財務」健不健康？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '務必查閱電梯公告欄之最新社區財務收支報表，確認每月經常性收支為正結餘且公共基金餘額充足（中型社區建議至少 300 萬至 500 萬元以上）。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買了獨立權狀平面車位，想裝電動車充電樁可以不理會管委會直接施工嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不行！線路須經過社區公共管道與配電室，依法須經管委會或區權會同意，購買中古屋前應先確認社區是否已通過充電樁管理辦法或台電專設一戶 EMS 系統。'
+              }
+            }
+          ];
+        } else if (isMinorChildHouse) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '父母出錢買房直接登記在「未成年子女」名下，贈與稅是按市價還是公告現值算？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依《遺產及贈與稅法》第 5 條屬視同贈與，贈與金額按土地公告現值加房屋評定標準價格計算，但未來子女賣房適用房地合一稅 2.0 時成本亦僅認列該低現值，恐遭課數百萬元重稅。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '房子登記在未滿 18 歲的未成年小孩名下，可以向銀行申請房貸或新青安嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '99% 銀行無法承作！新青安限滿 18 歲成年人申貸，商業銀行亦因未成年人無收入拒貸，且父母代繳房貸本息將計入當年度贈與額度。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買房登記在小孩名下後，萬一父母臨時缺錢想拿去增貸或賣掉可以嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依《民法》第 1088 條非為子女利益不得處分，銀行幾乎 100% 拒絕以未成年子女名下房產替父母增貸，出售過戶亦須切結確為子女利益。'
+              }
+            }
+          ];
+        } else if (isFarmhouseMortgage) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '買「農舍」或「純農地」可以向一般商業銀行或用新青安辦 8 成房貸嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '幾乎不行！商業銀行多數拒貸且不適用新青安方案，實務主力核貸管道為當地鄉鎮市農會信用部，合法農舍約可貸 6~7 成、利率約 2.5%~3.2%、年限 15~20 年。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '現在買農舍一定要有「農民身分」才能過戶嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '購買 2015 年 9 月後新建或移轉之農舍原則上須具農民資格並經縣府農業處核准；民國 89 年修法前興建之老農舍門檻較寬鬆，但屋齡高導致貸款年限偏短。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買了合法農舍後，可以在旁邊空地鋪水泥做烤肉庭院或搭鐵皮車庫嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不行！農舍以外 90% 農地須維持農地農用，違法鋪設水泥庭院或蓋違建車庫最高罰 6 萬至 30 萬元並強制拆除，且喪失農地免稅資格並導致銀行拒貸。'
+              }
+            }
+          ];
+        } else if (isContractCancel) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '預售屋剛簽約後悔了，但代銷現場叫我簽了「放棄 5 天契約審閱期」，還能全額退訂嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依《消保法》第 11-1 條，預售屋審閱期至少 5 日且拋棄審閱期之定型化條款無效；能舉證當日遭催促簽約者應於 5~7 天內寄發存證信函並向消保官申訴爭取全額退費。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買預售屋已過審閱期後悔解約，建商真的可以追討「房地總價 15%」違約金嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '法定上限最高 15% 且不得超過買方已繳價款總額；若剛簽約不久建商無實質損害，買方可依《民法》第 252 條訴請法院酌減違約金。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買中古屋簽完買賣契約才後悔不買，適用消保法「5 天審閱期」嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '不適用！一般個人屋主非企業經營者，買方反悔恐遭沒收簽約金，應檢視瑕疵或貸款不足解約條款，或依《民法》第 252 條酌減標準協商和解。'
+              }
+            }
+          ];
+        } else if (isLuxuryCap40M) {
           articleFaqs = [
             {
               '@type': 'Question',
