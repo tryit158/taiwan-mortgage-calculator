@@ -264,6 +264,9 @@ export function GeoMetadataInjector() {
         title = `${article.title}｜台灣房貸指南與試算智庫`;
         description = article.excerpt;
 
+        const isStockPledge = article.id === 'stock-pledge-loan-for-down-payment-risks-and-central-bank-rules';
+        const isGeneralOffice = article.id === 'general-office-commercial-unit-as-housing-mortgage-and-tax-risks';
+        const isExpatMortgage = article.id === 'expat-overseas-income-buying-house-in-taiwan-mortgage-guide';
         const isInheritWithMortgage = article.id === 'inheriting-house-with-existing-mortgage-and-estate-tax-guide';
         const isJobChangeMortgage = article.id === 'job-change-probation-parental-leave-mortgage-approval-guide';
         const isCondoHoaEvCharger = article.id === 'condo-hoa-management-fee-ev-charger-and-reserve-fund-guide';
@@ -327,7 +330,88 @@ export function GeoMetadataInjector() {
           }
         ];
 
-        if (isInheritWithMortgage) {
+        if (isStockPledge) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '用券商「股票質押」借出 300 萬付買房頭期款，會上聯徵被銀行拒貸嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '銀行審查對保前 3~6 個月自備款存摺金流時，若發現大筆借貸資金匯入充當頭期款（包含股票質押、信貸或保單借款），可能被認定為借錢買房而砍成數、拉高利率或拒貸；銀行端質押更會直接計入負債比。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '股票質押付買房頭期款，台股跌幾 % 會被追繳斷頭？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '拿 500 萬股票借滿 6 成（300 萬），初始維持率 166.7%，台股跌 22% 即觸及 130% 追繳令；建議初始維持率應守 250% 以上並留足緊急現金預備金。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '存股族買房缺頭期款，「直接賣掉 0050」跟「股票質押不賣股」哪個比較划算？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '多數首購族建議部分賣股鎖利並預留現金緩衝，避免 2.5%~3.2% 質押利息與股災斷頭雙殺風險，並確保房貸金流乾淨順利核貸。'
+              }
+            }
+          ];
+        } else if (isGeneralOffice) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '「一般事務所」便宜市價 2 成買來自住，可以申請新青安 1.775% 與 40 年房貸嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '完全不行！新青安限合法住宅用途，一般事務所商業貸款通常僅核貸 6~7 成、年限 20~30 年且利率加碼 0.2%~0.6%。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '建商或代銷說「一般事務所交屋後大家都在住沒關係」，會有罰則嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '依《建築法》第 73 條與第 91 條，未經核准擅自將一般事務所二次施工改作住宅使用，遭檢舉將面臨 6 萬至 30 萬元罰鍰並限期恢復原狀或強制拆除。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '買一般事務所但純粹自住不開公司，房屋稅與地價稅會被課重稅嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '預設按營業用房屋稅 3.0% 與一般地價稅課徵，須設籍且實際純自住無營業登記並經稅捐處勘查核准後，方能申請改課自住優惠稅率。'
+              }
+            }
+          ];
+        } else if (isExpatMortgage) {
+          articleFaqs = [
+            {
+              '@type': 'Question',
+              'name': '長年在美國、日本或新加坡工作，在台灣完全沒勞保薪轉，回台買房能辦房貸嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '可以！大型外商與國際化民營銀行可接受海外報稅單（美國 W-2、日本源泉徴収票、新加坡 IR8A）、英文聘書與近 6~12 個月外幣對帳單，折算台幣打 7~8 折認列收入，有機會核貸 7~8 成。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '把海外工作多年的存款匯回台灣買房，會被台灣國稅局追稅補繳綜合所得稅嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '歷年海外累積之本金匯回免稅；僅當年度新增海外所得須計入最低稅負制（未滿 100 萬免申報、扣除 750 萬免稅額後超額課 20%，國外已繳稅款可扣抵）。'
+              }
+            },
+            {
+              '@type': 'Question',
+              'name': '外派海外想買房，可以直接把國外帳戶的錢匯進「台灣父母或配偶帳戶」請他們代付嗎？',
+              'acceptedAnswer': {
+                '@type': 'Answer',
+                'text': '切勿如此！易被認定為現金贈與遭課 10% 贈與稅。應遵循同名匯同名原則，由自己海外帳戶匯回自己台灣外幣帳戶後再付入履保專戶。'
+              }
+            }
+          ];
+        } else if (isInheritWithMortgage) {
           articleFaqs = [
             {
               '@type': 'Question',
