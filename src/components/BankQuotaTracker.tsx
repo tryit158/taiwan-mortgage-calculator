@@ -26,7 +26,7 @@ export function BankQuotaTracker() {
       waitDays: '45 ~ 60 天',
       minRate: '2.185% (新青安 1.775%)',
       requirements: ['優先受理新青安與名下無自用住宅首購', '收支比(DTI)要求高於 60% 需加保證人', '暫緩受理第二戶換屋房貸'],
-      lastUpdate: '2026-09-26',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '土地銀行 (Land Bank of Taiwan)',
@@ -36,7 +36,7 @@ export function BankQuotaTracker() {
       waitDays: '40 ~ 50 天',
       minRate: '2.185% (新青安 1.775%)',
       requirements: ['不動產專業專業銀行，新青安額度相對充裕', '嚴格檢視自住切結書與無出租證明', '撥款需配合總行分批放款排程'],
-      lastUpdate: '2026-09-26',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '合作金庫 (Taiwan Cooperative Bank)',
@@ -46,7 +46,7 @@ export function BankQuotaTracker() {
       waitDays: '60 ~ 75 天',
       minRate: '2.25%',
       requirements: ['老客戶與薪轉戶優先進件', '一般首購成數上限 7.5~8 成', '非首購暫緩受理'],
-      lastUpdate: '2026-09-26',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '兆豐國際商銀 (Mega Bank)',
@@ -56,7 +56,7 @@ export function BankQuotaTracker() {
       waitDays: '45 ~ 60 天',
       minRate: '2.20%',
       requirements: ['優先承作優質企業員工與百大企業', '加強擔保品鑑價折算率', '對保後撥款須等待分行額度批次釋出'],
-      lastUpdate: '2026-09-25',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '第一銀行 (First Bank)',
@@ -66,7 +66,7 @@ export function BankQuotaTracker() {
       waitDays: '60 天以上',
       minRate: '2.22%',
       requirements: ['搭配理財型房貸或存款往來者優先審核', '套房（15坪以下）暫不受理', '寬限期最長 1~2 年'],
-      lastUpdate: '2026-09-24',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '華南銀行 (Hua Nan Bank)',
@@ -76,7 +76,7 @@ export function BankQuotaTracker() {
       waitDays: '45 ~ 60 天',
       minRate: '2.20%',
       requirements: ['落實實價登錄與內部鑑價取其低', '新青安與公教築巢優利貸優先', '暫停一般純增貸業務'],
-      lastUpdate: '2026-09-24',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '台北富邦銀行 (Taipei Fubon Bank)',
@@ -86,7 +86,7 @@ export function BankQuotaTracker() {
       waitDays: '20 ~ 30 天',
       minRate: '2.25%',
       requirements: ['針對首購及高信用評分客戶審核快速', '數位帳戶與線上申貸享手續費折扣', '第二戶受央行限貸 5 成管制'],
-      lastUpdate: '2026-09-26',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '國泰世華銀行 (Cathay United Bank)',
@@ -96,7 +96,7 @@ export function BankQuotaTracker() {
       waitDays: '25 ~ 35 天',
       minRate: '2.28%',
       requirements: ['優質住宅大樓鑑價成數佳', '歡迎轉貸與優質客戶專案評估', '需檢附完整所得扣繳憑單'],
-      lastUpdate: '2026-09-25',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '中國信託 (CTBC Bank)',
@@ -106,7 +106,7 @@ export function BankQuotaTracker() {
       waitDays: '20 ~ 30 天',
       minRate: '2.29%',
       requirements: ['服務效率高，適合急需取得核貸證明者', '可搭配壽險房貸享更優惠利率', '成數依聯徵評分與擔保品彈性核定'],
-      lastUpdate: '2026-09-26',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '玉山銀行 (E.SUN Bank)',
@@ -116,7 +116,7 @@ export function BankQuotaTracker() {
       waitDays: '35 ~ 45 天',
       minRate: '2.26%',
       requirements: ['醫護、師字輩與公教人員綠色通道', '需有往來薪轉或信用卡良好紀錄', '小套房依地段個案審查'],
-      lastUpdate: '2026-09-25',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '永豐銀行 (Bank SinoPac)',
@@ -126,7 +126,7 @@ export function BankQuotaTracker() {
       waitDays: '25 ~ 35 天',
       minRate: '2.27%',
       requirements: ['對首購族友善，支援 8~8.5 成專案', '針對綠建築與節能住宅提供利率折減', '手續費透明'],
-      lastUpdate: '2026-09-24',
+      lastUpdate: '2027-01-01',
     },
     {
       name: '台新銀行 (Taishin Bank)',
@@ -136,7 +136,7 @@ export function BankQuotaTracker() {
       waitDays: '25 ~ 30 天',
       minRate: '2.28%',
       requirements: ['Richart 數位用戶享專案優惠', '歡迎薪轉往來企業員工申貸', '審核速度明快'],
-      lastUpdate: '2026-09-24',
+      lastUpdate: '2027-01-01',
     }
   ];
 

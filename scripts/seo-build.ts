@@ -205,7 +205,7 @@ function injectPageHtml(template: string, spec: PageSpec): string {
   return html;
 }
 
-const today = '2026-12-31';
+const today = '2027-01-01';
 
 const corePages: PageSpec[] = [
   {

@@ -1039,6 +1039,20 @@ export function Home() {
           </Link>
         </div>
 
+        {/* 熱門房貸金額速算快速入口 (強化內部連結與長尾 SEO) */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
+          <span className="text-xs font-semibold text-slate-500 mr-1">熱門金額速算：</span>
+          {[800, 1000, 1200, 1500, 2000].map(w => (
+            <Link
+              key={w}
+              to={`/${w}w`}
+              className="px-3 py-1 rounded-full bg-white hover:bg-indigo-50 text-xs font-bold text-indigo-700 border border-indigo-200 hover:border-indigo-400 transition-colors shadow-2xs"
+            >
+              {w}萬房貸月付金
+            </Link>
+          ))}
+        </div>
+
         <CalculatorSection />
         <AdSenseUnit key="home-calc-bottom" />
       </section>
