@@ -311,6 +311,7 @@ export default function App() {
           <Route path="/1200w" element={<Landing1200WPage />} />
           <Route path="/blog" element={<ArticlesPage />} />
           <Route path="/blog/:id" element={<ArticleDetailPage />} />
+          <Route path="/article/:id" element={<ArticleDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/editorial-policy" element={<EditorialPolicyPage />} />
