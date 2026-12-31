@@ -86,15 +86,13 @@ export function CalculatorSection({ initialLoanAmount = 1000 }: { initialLoanAmo
     fetch('/data/rate.json')
       .then(response => response.json())
       .then(data => {
-        // 更新網頁標題
-        document.title = `台灣房貸指南與試算智庫 - ${data.updateDate} 最新參考利率 ${data.baseRate}%`;
-        
-        // 更新 meta description
-        const metaDescription = document.querySelector('meta[name="description"]');
-        if (metaDescription) {
-          metaDescription.setAttribute('content', `台灣房貸指南與試算智庫：最專業的房貸計算與首購政策指南，最新參考利率 ${data.baseRate}% (更新於 ${data.updateDate})。支援新青安、本息攤還、寬限期試算與專家審查專文。`);
+        if (window.location.pathname === '/') {
+          document.title = `台灣房貸指南與試算智庫 - ${data.updateDate} 最新參考利率 ${data.baseRate}%`;
+          const metaDescription = document.querySelector('meta[name="description"]');
+          if (metaDescription) {
+            metaDescription.setAttribute('content', `台灣房貸指南與試算智庫：最專業的房貸計算與首購政策指南，最新參考利率 ${data.baseRate}% (更新於 ${data.updateDate})。支援新青安、本息攤還、寬限期試算與專家審查專文。`);
+          }
         }
-
         setRateData(data);
       })
       .catch(err => console.error('Failed to fetch latest rate', err));
@@ -1799,37 +1797,37 @@ const AMOUNT_PRESETS: Record<number, {
   suggestedIncome: string;
 }> = {
   800: {
-    monthly2185_30y: '30,312 元',
+    monthly2185_30y: '30,315 元',
     monthlyNewYouth_30y: '28,678 元',
-    monthlyNewYouth_40y: '23,294 元',
+    monthlyNewYouth_40y: '23,289 元',
     graceInterest: '11,833 元',
     suggestedIncome: '9 萬元以上',
   },
   1000: {
-    monthly2185_30y: '37,890 元',
+    monthly2185_30y: '37,894 元',
     monthlyNewYouth_30y: '35,847 元',
-    monthlyNewYouth_40y: '29,117 元',
+    monthlyNewYouth_40y: '29,112 元',
     graceInterest: '14,792 元',
     suggestedIncome: '11 萬元以上',
   },
   1200: {
-    monthly2185_30y: '45,468 元',
-    monthlyNewYouth_30y: '43,425 元',
-    monthlyNewYouth_40y: '35,332 元',
+    monthly2185_30y: '45,473 元',
+    monthlyNewYouth_30y: '43,426 元',
+    monthlyNewYouth_40y: '35,365 元',
     graceInterest: '18,433 元',
     suggestedIncome: '13～14 萬元以上',
   },
   1500: {
-    monthly2185_30y: '56,835 元',
-    monthlyNewYouth_30y: '54,792 元',
-    monthlyNewYouth_40y: '44,655 元',
+    monthly2185_30y: '56,841 元',
+    monthlyNewYouth_30y: '54,794 元',
+    monthlyNewYouth_40y: '44,744 元',
     graceInterest: '23,896 元',
     suggestedIncome: '16～18 萬元以上',
   },
   2000: {
-    monthly2185_30y: '75,780 元',
-    monthlyNewYouth_30y: '73,737 元',
-    monthlyNewYouth_40y: '60,193 元',
+    monthly2185_30y: '75,788 元',
+    monthlyNewYouth_30y: '73,741 元',
+    monthlyNewYouth_40y: '60,377 元',
     graceInterest: '33,000 元',
     suggestedIncome: '22 萬元以上',
   },
