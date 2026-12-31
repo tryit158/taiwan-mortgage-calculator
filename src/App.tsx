@@ -4,7 +4,7 @@ import {
   Home as HomeIcon, BookOpen, Calculator, Info, Mail, Shield, FileText, Menu, X, Award, 
   Wallet, RefreshCw, TrendingUp, Landmark, ExternalLink, Building2, Scale
 } from 'lucide-react';
-import { Home, ArticlesPage, ArticleDetailPage, AboutPage, ContactPage, PrivacyPage, TermsPage, Landing1200WPage } from './pages';
+import { Home, ArticlesPage, ArticleDetailPage, AboutPage, ContactPage, PrivacyPage, TermsPage, Landing1200WPage, MortgageAmountLandingPage } from './pages';
 import { EditorialPolicyPage } from './components/EditorialPolicyPage';
 import { AffordabilityCalculator } from './components/AffordabilityCalculator';
 import { RefinanceCalculator } from './components/RefinanceCalculator';
@@ -308,7 +308,11 @@ export default function App() {
           <Route path="/refinance-calc" element={<RefinanceCalculator />} />
           <Route path="/new-youth-compare" element={<NewYouthSimulator />} />
           <Route path="/bank-quota" element={<BankQuotaTracker />} />
+          <Route path="/800w" element={<MortgageAmountLandingPage amount={800} />} />
+          <Route path="/1000w" element={<MortgageAmountLandingPage amount={1000} />} />
           <Route path="/1200w" element={<Landing1200WPage />} />
+          <Route path="/1500w" element={<MortgageAmountLandingPage amount={1500} />} />
+          <Route path="/2000w" element={<MortgageAmountLandingPage amount={2000} />} />
           <Route path="/blog" element={<ArticlesPage />} />
           <Route path="/blog/:id" element={<ArticleDetailPage />} />
           <Route path="/article/:id" element={<ArticleDetailPage />} />

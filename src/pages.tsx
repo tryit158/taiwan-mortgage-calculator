@@ -30,6 +30,7 @@ import { BookmarkRetentionBanner } from './components/BookmarkRetentionBanner';
 import { ArticleFaqAccordion } from './components/ArticleFaqAccordion';
 import { MortgageShareCardModal } from './components/MortgageShareCardModal';
 import { CalculationHistoryDrawer, SavedCalculation } from './components/CalculationHistoryDrawer';
+import { AdSenseUnit } from './components/AdSenseUnit';
 
 // --- Calculator Component ---
 type RepaymentMethod = 'equal_payment' | 'equal_principal';
@@ -1041,6 +1042,7 @@ export function Home() {
         </div>
 
         <CalculatorSection />
+        <AdSenseUnit key="home-calc-bottom" />
       </section>
 
       {/* Interactive Mortgage Eligibility Wizard */}
@@ -1537,6 +1539,9 @@ export function ArticleDetailPage() {
         </div>
       )}
 
+      {/* 精準文內廣告位置（內文後、FAQ 前） */}
+      <AdSenseUnit key={`article-mid-${article.id}`} />
+
       {/* GEO & AI 搜尋常見問答 (FAQ Page Schema.org 認證區塊) */}
       <ArticleFaqAccordion articleId={article.id} title={article.title} />
 
@@ -1664,6 +1669,9 @@ export function ArticleDetailPage() {
         </div>
       </div>
 
+      {/* 精準文末廣告位置（相關文章前） */}
+      <AdSenseUnit key={`article-end-${article.id}`} />
+
       {/* Related Articles */}
       <RelatedArticles currentArticleId={article.id} />
     </div>
@@ -1783,45 +1791,108 @@ export function TermsPage() {
   );
 }
 
-export function Landing1200WPage() {
-  React.useEffect(() => {
-    document.title = "1200萬房貸試算 - 月付多少？利息多少？(2026更新)";
-    return () => {
-      document.title = "台灣房貸指南與試算智庫";
-    };
-  }, []);
+const AMOUNT_PRESETS: Record<number, {
+  monthly2185_30y: string;
+  monthlyNewYouth_30y: string;
+  monthlyNewYouth_40y: string;
+  graceInterest: string;
+  suggestedIncome: string;
+}> = {
+  800: {
+    monthly2185_30y: '30,312 元',
+    monthlyNewYouth_30y: '28,678 元',
+    monthlyNewYouth_40y: '23,294 元',
+    graceInterest: '11,833 元',
+    suggestedIncome: '9 萬元以上',
+  },
+  1000: {
+    monthly2185_30y: '37,890 元',
+    monthlyNewYouth_30y: '35,847 元',
+    monthlyNewYouth_40y: '29,117 元',
+    graceInterest: '14,792 元',
+    suggestedIncome: '11 萬元以上',
+  },
+  1200: {
+    monthly2185_30y: '45,468 元',
+    monthlyNewYouth_30y: '43,425 元',
+    monthlyNewYouth_40y: '35,332 元',
+    graceInterest: '18,433 元',
+    suggestedIncome: '13～14 萬元以上',
+  },
+  1500: {
+    monthly2185_30y: '56,835 元',
+    monthlyNewYouth_30y: '54,792 元',
+    monthlyNewYouth_40y: '44,655 元',
+    graceInterest: '23,896 元',
+    suggestedIncome: '16～18 萬元以上',
+  },
+  2000: {
+    monthly2185_30y: '75,780 元',
+    monthlyNewYouth_30y: '73,737 元',
+    monthlyNewYouth_40y: '60,193 元',
+    graceInterest: '33,000 元',
+    suggestedIncome: '22 萬元以上',
+  },
+};
+
+export function MortgageAmountLandingPage({ amount }: { amount: 800 | 1000 | 1200 | 1500 | 2000 }) {
+  const preset = AMOUNT_PRESETS[amount];
+  const amountLinks = [800, 1000, 1200, 1500, 2000];
 
   return (
-    <div className="space-y-16">
+    <div className="space-y-12">
       <section>
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-slate-900 mb-4">1200萬房貸試算 - 月付多少？利息多少？(2026更新)</h1>
+          <h1 className="text-3xl font-bold text-slate-900 mb-4">
+            {amount}萬房貸一個月還多少？2026 新青安與一般首購試算（30年 / 40年）
+          </h1>
           <p className="text-slate-600 max-w-2xl mx-auto">
-            買房預算抓 1200 萬，想知道每個月房貸要繳多少錢？如果搭配新青安貸款，寬限期內外月付金差多少？馬上使用專屬試算器為您解答！
+            貸款 {amount} 萬買房，想知道每個月本息攤還要繳多少錢？如果搭配新青安 1.775% 與 5 年寬限期，期滿後月付金差多少？馬上用下方預帶 {amount} 萬參數的專屬試算機實測！
           </p>
+          <div className="mt-5 flex flex-wrap justify-center gap-2">
+            {amountLinks.map(w => (
+              <Link
+                key={w}
+                to={`/${w}w`}
+                className={cn(
+                  'px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all',
+                  w === amount
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                    : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300 hover:text-indigo-600'
+                )}
+              >
+                {w} 萬房貸試算
+              </Link>
+            ))}
+          </div>
         </div>
-        <CalculatorSection initialLoanAmount={1200} />
+        <CalculatorSection initialLoanAmount={amount} />
+        <AdSenseUnit key={`landing-ad-${amount}`} />
       </section>
 
-      <section className="border-t border-slate-200 pt-16">
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">1200萬房貸常見情形解析</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-slate-50 p-6 rounded-xl">
-              <h3 className="font-bold text-slate-800 mb-2">一般房貸 (無寬限期)</h3>
-              <p className="text-sm text-slate-600">
-                若以貸款 1200 萬、利率 2.06%、30 年期「本息平均攤還」試算，每個月約需繳款 <strong>44,716 元</strong>。建議家庭月收入至少要有 13～14 萬，才不會讓生活品質打折。
-              </p>
-            </div>
-            <div className="bg-slate-50 p-6 rounded-xl">
-               <h3 className="font-bold text-slate-800 mb-2">搭配新青安貸款</h3>
-              <p className="text-sm text-slate-600">
-                新青安最高額度為 1000 萬，剩餘 200 萬須用一般房貸。合併試算下，前 5 年寬限期可能每月只需兩萬出頭，但第 6 年起本金開始攤還，月付金會大幅跳升至 4 萬多，務必評估未來還款能力。
-              </p>
-            </div>
+      <section className="border-t border-slate-200 pt-12">
+        <h2 className="text-2xl font-bold text-slate-800 mb-6 text-center">{amount} 萬房貸 2026 最新月付金對照解析</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-slate-50 p-6 rounded-xl border border-slate-200">
+            <h3 className="font-bold text-slate-800 mb-2">一般首購房貸（利率 2.185%、無寬限期）</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              若以貸款 {amount} 萬、30 年期「本息平均攤還」試算，每月約需繳款 <strong>{preset.monthly2185_30y}</strong>。依 333 法則建議家庭月收入達 <strong>{preset.suggestedIncome}</strong>，生活品質較不吃緊。
+            </p>
+          </div>
+          <div className="bg-indigo-50/60 p-6 rounded-xl border border-indigo-200">
+            <h3 className="font-bold text-indigo-950 mb-2">搭配新青安貸款（最高 1000 萬享 1.775%）</h3>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              {amount <= 1000
+                ? `全額 ${amount} 萬皆適用新青安 1.775%，30 年期無寬限期月付約 ${preset.monthlyNewYouth_30y}、40 年期約 ${preset.monthlyNewYouth_40y}。若用 5 年寬限期，前 5 年僅繳息約 ${preset.graceInterest}。`
+                : `新青安上限為 1,000 萬（1.775%），超出之 ${amount - 1000} 萬採一般首購利率（2.185%）。合併無寬限期 30 年月付約 ${preset.monthlyNewYouth_30y}、40 年約 ${preset.monthlyNewYouth_40y}；若使用 5 年寬限期，前 5 年僅繳息約 ${preset.graceInterest}，第 6 年起跳升還本息務必預留緩衝。`}
+            </p>
           </div>
         </div>
       </section>
     </div>
   );
+}
+
+export function Landing1200WPage() {
+  return <MortgageAmountLandingPage amount={1200} />;
 }
