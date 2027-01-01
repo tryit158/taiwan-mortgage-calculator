@@ -29,6 +29,7 @@ Allow: /
 
 # General Fallback
 User-agent: *
+Disallow: /go/
 Allow: /
 
 # Sitemaps & Machine-Readable AI Knowledge Manifest

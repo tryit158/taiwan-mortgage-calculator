@@ -1681,11 +1681,11 @@ export function ArticleDetailPage() {
         </div>
       </div>
 
-      {/* 精準文末廣告位置（相關文章前） */}
-      <AdSenseUnit key={`article-end-${article.id}`} />
-
-      {/* Related Articles */}
+      {/* Related Articles (placed before footer ad for higher recirculation) */}
       <RelatedArticles currentArticleId={article.id} />
+
+      {/* 精準文末廣告位置 */}
+      <AdSenseUnit key={`article-end-${article.id}`} />
     </div>
   );
 }

@@ -551,9 +551,15 @@ function buildAllPages() {
 
   const allSpecs: PageSpec[] = [...corePages];
 
-  for (const a of articles) {
+  for (let idx = 0; idx < articles.length; idx++) {
+    const a = articles[idx];
     const routePath = `/blog/${a.id}`;
     const articleHtml = markdownToHtml(a.content);
+    const related = [
+      articles[(idx + 1) % articles.length],
+      articles[(idx + 2) % articles.length],
+      articles[(idx + 3) % articles.length],
+    ];
     allSpecs.push({
       routePath,
       title: `${a.title}｜台灣房貸指南與試算智庫`,
@@ -588,6 +594,12 @@ function buildAllPages() {
         `<article>
           <p style="background:#f8fafc;padding:14px;border-left:4px solid #4f46e5;font-weight:500;">${escapeHtml(a.excerpt)}</p>
           ${articleHtml}
+          <section style="margin-top:24px;padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+            <h2 style="font-size:18px;margin-top:0;">相關延伸閱讀</h2>
+            <ul>
+              ${related.map(r => `<li><a href="/blog/${r.id}" style="color:#4f46e5;">${escapeHtml(r.title)}</a></li>`).join('\n              ')}
+            </ul>
+          </section>
           <hr />
           <p><a href="/blog">← 瀏覽全部 ${articles.length} 篇房貸知識專文</a> ｜ <a href="/">使用房貸試算機</a></p>
         </article>`
@@ -598,9 +610,10 @@ function buildAllPages() {
   let written = 0;
   for (const spec of allSpecs) {
     if (spec.routePath === '/') continue;
-    const outDir = path.join(DIST_DIR, spec.routePath.replace(/^\//, ''));
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, 'index.html'), injectPageHtml(template, spec), 'utf-8');
+    const relPath = spec.routePath.replace(/^\//, '');
+    const outFile = path.join(DIST_DIR, `${relPath}.html`);
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, injectPageHtml(template, spec), 'utf-8');
     written++;
   }
 
